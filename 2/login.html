@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const supabaseClient = supabase.createClient(
+            "https://nduujubmwnpqnxdrbqcr.supabase.co",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kdXVqdWJtd25wcW54ZHJicWNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1NTcwMTEsImV4cCI6MjA3OTEzMzAxMX0.nQpjXaSp5894YWF4MhiVGBry9Vdun7rH-uMvVT14mjw"
+        );
+
+        async function sendOtp() {
+            const email = document.getElementById("email").value;
+
+            const { error } = await supabaseClient.auth.signInWithOtp({
+                email: email
+            });
+
+            if (error) {
+                alert("Error: " + error.message);
+            } else {
+                alert("Code sent to your email");
+                window.location.href = "verify.html?email=" + encodeURIComponent(email);
+            }
+        }
+
+        async function googleLogin() {
+            const { error } = await supabaseClient.auth.signInWithOAuth({
+                provider: "google"
+            });
+
+            if (error) alert(error.message);
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Login</h2>
+
+    <input id="email" type="email" placeholder="email">
+    <br><br>
+
+    <button onclick="sendOtp()">Login with Email</button>
+    <br><br>
+
+    <button onclick="googleLogin()">Login with Google</button>
+
+</body>
+</html>0.

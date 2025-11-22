@@ -1,0 +1,262 @@
+/* =========================
+   Global Styles
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button { font-family: inherit; }
+
+/* =========================
+   Header
+========================= */
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+}
+
+header .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #00f0ff;
+}
+
+header .nav-menu {
+    list-style: none;
+    display: flex;
+}
+
+header .nav-menu li { margin-left: 2rem; }
+
+header .nav-menu li a {
+    color: #fff;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s;
+}
+
+header .nav-menu li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -4px;
+    background: #00f0ff;
+    transition: 0.3s;
+}
+
+header .nav-menu li a:hover::after,
+header .nav-menu li a.active::after { width: 100%; }
+
+/* =========================
+   Hero Section
+========================= */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 0 2rem;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, #00f0ff40, transparent 70%);
+    top: -10%;
+    left: -10%;
+    animation: rotate 20s linear infinite;
+    z-index: 0;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, #0050ff30, transparent 70%);
+    top: -20%;
+    left: -20%;
+    animation: rotateReverse 25s linear infinite;
+    z-index: 0;
+}
+
+@keyframes rotate { 0%{transform:rotate(0deg);}100%{transform:rotate(360deg);} }
+@keyframes rotateReverse { 0%{transform:rotate(360deg);}100%{transform:rotate(0deg);} }
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    animation: fadeInUp 1.5s ease forwards;
+}
+
+.hero h1 {
+    font-size: 4rem;
+    background: linear-gradient(90deg, #00f0ff, #0050ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.3rem;
+    color: #aaa;
+    margin-bottom: 2rem;
+}
+
+.hero .btn {
+    padding: 1rem 3rem;
+    background: #00f0ff;
+    color: #000;
+    font-weight: 600;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.getget {
+    padding: 12px 28px;
+    background: #4A6CF7; /* soft blue */
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.getget:hover {
+    background: #3e5cdf;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.getget:active {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.hero .btn:hover {
+    background: #00c0ff;
+    transform: scale(1.05);
+}
+
+/* =========================
+   Features
+========================= */
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    padding: 6rem 2rem;
+}
+
+.feature {
+    flex: 1 1 280px;
+    background: rgba(255,255,255,0.05);
+    padding: 2.5rem 2rem;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    transition: 0.4s ease;
+    border: 1px solid rgba(0,255,255,0.2);
+}
+
+.feature:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0,255,255,0.3);
+}
+
+.feature i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #00f0ff;
+}
+
+.feature h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+.feature p { color: #ccc; line-height: 1.6; }
+
+/* =========================
+   Call To Action
+========================= */
+.cta {
+    text-align: center;
+    padding: 6rem 2rem;
+    background: linear-gradient(90deg, #00f0ff, #0050ff);
+    color: #fff;
+}
+
+.cta h2 {
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta button {
+    padding: 1rem 3rem;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cta button:hover {
+    background: #00c0ff;
+    transform: scale(1.05);
+}
+
+/* =========================
+   Animations
+========================= */
+@keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(50px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+    .hero h1 { font-size: 2.5rem; }
+    .hero p { font-size: 1.1rem; }
+    header nav { padding: 1rem 1.5rem; }
+    .feature { flex: 1 1 100%; }
+}
+
+.one-line {
+    
+    width: 100%;
+}

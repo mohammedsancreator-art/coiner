@@ -1,0 +1,101 @@
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #050505;
+    color: #fff;
+}
+
+/* Container */
+.contact-container {
+    max-width: 800px;
+    margin: 80px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Title */
+.title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #00f0ff;
+    text-shadow: 0 0 20px #00f0ff;
+    margin-bottom: 10px;
+}
+
+.title .icon {
+    filter: drop-shadow(0 0 10px #00f0ff);
+}
+
+/* Description */
+.description {
+    color: #bbb;
+    font-size: 1.1rem;
+    margin-bottom: 40px;
+}
+
+/* Form */
+.contact-form {
+    background: rgba(0, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid rgba(0, 255, 255, 0.15);
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.1);
+}
+
+/* Input Groups */
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    font-size: 1rem;
+    margin-bottom: 6px;
+    display: block;
+    color: #00eaff;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,255,255,0.2);
+    background: rgba(255,255,255,0.03);
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 15px #00f0ff;
+}
+
+textarea {
+    height: 150px;
+    resize: none;
+}
+
+/* Button */
+.send-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #00f0ff, #0050ff);
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    box-shadow: 0 0 20px #00f0ff;
+    transform: translateY(-3px);
+}

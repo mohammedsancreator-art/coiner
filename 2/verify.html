@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Verify Code</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const supabaseClient = supabase.createClient(
+            "https://nduujubmwnpqnxdrbqcr.supabase.co",
+            "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5kdXVqdWJtd25wcW54ZHJicWNyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjM1NTcwMTEsImV4cCI6MjA3OTEzMzAxMX0.nQpjXaSp5894YWF4MhiVGBry9Vdun7rH-uMvVT14mjw"
+        );
+
+        async function verifyCode() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const email = urlParams.get("email");
+            const code = document.getElementById("code").value;
+
+            const { data, error } = await supabaseClient.auth.verifyOtp({
+                email: email,
+                token: code,
+                type: "email"
+            });
+
+            if (error) {
+                alert("Error: " + error.message);
+            } else {
+                alert("Logged in!");
+                window.location.href = "dashboard.html";
+            }
+        }
+    </script>
+</head>
+<body>
+
+    <h2>Enter Code</h2>
+
+    <input id="code" type="text" placeholder="6-digit code">
+    <br><br>
+
+    <button onclick="verifyCode()">Verify</button>
+
+</body>
+</html>

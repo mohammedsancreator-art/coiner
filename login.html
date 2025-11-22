@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Insta-Prank — تسجيل دخول</title>
+
+<!-- ======== خطوط (محلية/نظامية fallback) ======== -->
+<style>
+/* ========= Reset & Base ========= */
+:root{
+  --bg1: #f7f9fc;
+  --bg2: #eef2f8;
+  --card-bg: rgba(255,255,255,0.86);
+  --glass-border: rgba(255,255,255,0.6);
+  --accent1: #4f5bd5;
+  --accent2: #ff0069;
+  --accent3: #d300c5;
+  --muted: #7b7f87;
+  --success: #10b981;
+}
+
+/* basic reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: "Poppins", "Segoe UI", Tahoma, sans-serif;
+  background: radial-gradient(1200px 600px at 10% 20%, rgba(79,91,213,0.08), transparent 8%),
+              radial-gradient(900px 400px at 90% 80%, rgba(255,6,105,0.04), transparent 6%),
+              linear-gradient(135deg,var(--bg1),var(--bg2));
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:#111;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:40px;
+}
+
+/* ========= Layout ========= */
+.container{
+  width:100%;
+  max-width:1100px;
+  display:grid;
+  grid-template-columns: 1fr 420px;
+  gap:40px;
+  align-items:center;
+}
+
+/* Left marketing / hero */
+.hero{
+  padding:36px 40px;
+  border-radius:18px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.4));
+  box-shadow: 0 18px 45px rgba(15,23,42,0.08);
+  border:1px solid rgba(255,255,255,0.6);
+  backdrop-filter: blur(8px);
+}
+.hero h1{
+  font-size:44px;
+  line-height:1.03;
+  margin-bottom:12px;
+  background: linear-gradient(90deg, var(--accent2), var(--accent3), var(--accent1));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  letter-spacing:-1px;
+}
+.hero p{
+  color:var(--muted);
+  font-size:16px;
+  margin-bottom:22px;
+}
+.features{
+  display:flex;
+  gap:14px;
+  margin-top:10px;
+}
+.feature{
+  background:#fff;
+  padding:12px 14px;
+  border-radius:12px;
+  box-shadow: 0 8px 18px rgba(17,24,39,0.06);
+  min-width:170px;
+  border:1px solid #f0f0f3;
+}
+.feature h4{font-size:15px;margin-bottom:6px}
+.feature p{font-size:13px;color:var(--muted)}
+
+/* Right card (login) */
+.card{
+  width:100%;
+  max-width:420px;
+  background: var(--card-bg);
+  padding:30px;
+  border-radius:18px;
+  box-shadow: 0 24px 60px rgba(15,23,42,0.12);
+  border:1px solid var(--glass-border);
+  position:relative;
+  overflow:visible;
+}
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:16px;
+}
+.logo{
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  background:linear-gradient(135deg,var(--accent2),var(--accent3),var(--accent1));
+  display:grid;
+  place-items:center;
+  color:white;
+  font-weight:700;
+  font-size:20px;
+  box-shadow: 0 10px 30px rgba(79,91,213,0.16);
+}
+.card h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+.card p.lead{
+  color:var(--muted);
+  font-size:14px;
+  margin-bottom:18px;
+}
+
+/* inputs */
+.form-row{margin-bottom:12px;}
+.input{
+  position:relative;
+}
+.input input{
+  width:100%;
+  padding:14px 14px;
+  border-radius:12px;
+  border:1px solid #e6e8ee;
+  background:#fbfdff;
+  font-size:15px;
+  transition:box-shadow .18s, border-color .18s, transform .12s;
+}
+.input input:focus{
+  outline:none;
+  border-color:var(--accent1);
+  box-shadow:0 0 0 6px rgba(79,91,213,0.06);
+  transform:translateY(-1px);
+}
+
+/* small helpers */
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-top:8px;
+}
+.checkbox{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* ========== The Tricky Button ========== */
+.button-wrap{
+  position:relative;
+  height:64px; /* مساحة للحركة */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:visible;
+  margin-top:10px;
+}
+#loginBtn{
+  --w:220px;
+  --h:52px;
+  width:var(--w);
+  height:var(--h);
+  border-radius:14px;
+  font-weight:700;
+  border:none;
+  background:linear-gradient(90deg,var(--accent1),#6c47ff);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow: 0 10px 30px rgba(79,91,213,0.18);
+  transition:transform .12s ease, box-shadow .12s ease;
+  position:relative;
+  z-index:2;
+  touch-action: none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color: transparent;
+  outline:none;
+}
+#loginBtn:active{ transform:scale(.98) }
+
+/* decoy helper text */
+.hint{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:10px;
+  text-align:center;
+}
+
+/* footer small */
+.footer{
+  margin-top:18px;
+  text-align:center;
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* top-right decorative floating circles */
+.floats{
+  position:absolute;
+  right:-40px;
+  top:-40px;
+  width:160px;
+  height:160px;
+  pointer-events:none;
+  z-index:0;
+}
+.floats svg{opacity:.12}
+
+/* responsive */
+@media (max-width:980px){
+  .container{grid-template-columns:1fr; padding:18px; gap:18px}
+  .card{order:1}
+  .hero{order:2}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO / info -->
+  <section class="hero" aria-hidden="true">
+    <h1>نسخة مضحكة لتجربة تسجيل الدخول</h1>
+    <p>نسخة شبيهة بواجهة إنستجرام — لكن زر "تسجيل الدخول" هارب تمامًا 😆. صفحتك الاحترافية مع لمسات تصميمية نظيفة.</p>
+
+    <div class="features" aria-hidden="true">
+      <div class="feature">
+        <h4>تصميم فخم</h4>
+        <p>ألوان متدرجة، زجاج ضبابي، ظلال ناعمة.</p>
+      </div>
+      <div class="feature">
+        <h4>Responsive</h4>
+        <p>يعمل على موبايل وDesktop بشكل أنيق.</p>
+      </div>
+      <div class="feature">
+        <h4>مؤذية قليلًا 😉</h4>
+        <p>الزر يهرب حتى لو حاولت تضغط أو تلمسه.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD (Login) -->
+  <aside class="card" role="region" aria-label="نموذج تسجيل الدخول">
+    <div class="brand">
+      <div class="logo">IG</div>
+      <div>
+        <h3>تسجيل الدخول</h3>
+        <p class="lead">اكتب بيانات وهمية وجرب زر الهروب 😂</p>
+      </div>
+    </div>
+
+    <form id="loginForm" onsubmit="return false;" novalidate>
+      <div class="form-row input">
+        <label class="sr-only" for="user">اسم المستخدم</label>
+        <input id="user" autocomplete="username" type="text" placeholder="اسم المستخدم" />
+      </div>
+
+      <div class="form-row input">
+        <label class="sr-only" for="pass">كلمة المرور</label>
+        <input id="pass" autocomplete="current-password" type="password" placeholder="كلمة المرور" />
+      </div>
+
+      <div class="row">
+        <label class="checkbox"><input type="checkbox" /> تذكرني</label>
+        <a href="#" style="color:var(--accent1);text-decoration:none;font-size:14px;">نسيت كلمة المرور؟</a>
+      </div>
+
+      <div class="button-wrap" aria-hidden="false">
+        <!-- the button will move inside this area -->
+        <button id="loginBtn" type="button" aria-label="تسجيل الدخول">تسجيل الدخول</button>
+      </div>
+
+      <div class="hint">أو سجل الدخول عبر</div>
+
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:12px">
+        <!-- simple SVG icons -->
+        <button aria-label="تسجيل عبر فيسبوك" style="border-radius:10px;border:1px solid #eef;padding:8px 12px;background:#fff;cursor:pointer">فيسبوك</button>
+        <button aria-label="تسجيل عبر جوجل" style="border-radius:10px;border:1px solid #eef;padding:8px 12px;background:#fff;cursor:pointer">جوجل</button>
+      </div>
+
+      <div class="footer">نسخة تجريبية — لأغراض المزاح فقط</div>
+    </form>
+
+    <div class="floats" aria-hidden="true">
+      <!-- decorative SVG circles -->
+      <svg viewBox="0 0 200 200" width="160" height="160" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1">
+            <stop offset="0" stop-color="#4f5bd5"/>
+            <stop offset="1" stop-color="#ff0069"/>
+          </linearGradient>
+        </defs>
+        <circle cx="40" cy="40" r="36" fill="url(#g)"></circle>
+        <circle cx="140" cy="120" r="22" fill="#6c47ff"></circle>
+      </svg>
+    </div>
+  </aside>
+
+</div>
+
+<!-- ======= JavaScript: Button escape logic ======= -->
+<script>
+/*
+  سلوك الزر:
+  - يهرب عندما يقترب المؤشر لمسافة SAFE_DISTANCE
+  - لا يمكن الضغط عليه بأي طريقة: نمنع click و keydown و touch
+  - في حال الاقتراب جداً، نُخفيه مؤقتاً ونُعيده بعد ثواني
+  - يعمل على شاشات اللمس كذلك
+*/
+
+(function(){
+  const btn = document.getElementById('loginBtn');
+  const wrap = document.querySelector('.button-wrap');
+  const form = document.getElementById('loginForm');
+
+  // ضبط المسافة التي تبدأ عندها الحركة (ببيكسل)
+  const SAFE_DISTANCE = 130;
+
+  // حركة عشوائية داخل الـ wrap (حتى لا يخرج كثيراً)
+  const MAX_OFFSET_X = Math.max( (wrap.clientWidth/2) - 30, 140 );
+  const MAX_OFFSET_Y = Math.max( (wrap.clientHeight/2) - 20, 90 );
+
+  // حالات منع الفعل
+  function disableClick(e){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    // رسالة مزحة خفيفة (يمكن حذفها)
+    if (e.type === 'click') {
+      flashMessage("ههههه مستحيل تضغط عليه 🤪");
+    }
+  }
+
+  // ظاهرة رسالة قصيرة
+  let toastTimer = null;
+  function flashMessage(text){
+    if (document.getElementById('__toast')) {
+      clearTimeout(toastTimer);
+      document.getElementById('__toast').remove();
+    }
+    const d = document.createElement('div');
+    d.id = '__toast';
+    d.textContent = text;
+    Object.assign(d.style, {
+      position:'fixed',
+      left:'50%',
+      top:'18%',
+      transform:'translateX(-50%)',
+      background:'rgba(17,24,39,0.9)',
+      color:'#fff',
+      padding:'10px 16px',
+      borderRadius:'10px',
+      zIndex:99999,
+      fontSize:'14px',
+      boxShadow:'0 10px 30px rgba(0,0,0,0.25)'
+    });
+    document.body.appendChild(d);
+    toastTimer = setTimeout(()=> d.remove(), 1100);
+  }
+
+  // منع النقر التقليدي
+  ['click','auxclick','contextmenu'].forEach(ev=>{
+    btn.addEventListener(ev, disableClick, true);
+  });
+
+  // منع محاولات التفعيل بالكيبورد (Enter / Space)
+  btn.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+      disableClick(e);
+    }
+  }, true);
+
+  // لمس: تحرّك الزر فوراً عند touchstart قربه
+  document.addEventListener('touchstart', function(e){
+    if (e.touches && e.touches.length) {
+      handlePointerMove({clientX: e.touches[0].clientX, clientY: e.touches[0].clientY});
+    }
+  }, {passive:true});
+
+  // حركة الماوس: نراقب موقعه ونحرك الزر إن اقترب
+  document.addEventListener('mousemove', function(e){
+    handlePointerMove(e);
+  });
+
+  // أيضاً عندما يضغط المستخدم على الماوس والاسهم (لمحاولة الخداع)
+  document.addEventListener('mousedown', function(e){
+    handlePointerMove(e);
+  });
+
+  function handlePointerMove(e){
+    const rect = btn.getBoundingClientRect();
+    const btnCenterX = rect.left + rect.width/2;
+    const btnCenterY = rect.top + rect.height/2;
+    const dx = Math.abs(e.clientX - btnCenterX);
+    const dy = Math.abs(e.clientY - btnCenterY);
+
+    // إذا اقترب المؤشر أكثر من SAFE_DISTANCE في كلا المحورين (تقريباً مربع)
+    if (dx < SAFE_DISTANCE && dy < SAFE_DISTANCE) {
+      // نحرك إلى موقع عشوائي داخل حدود wrap
+      const signX = (e.clientX < btnCenterX) ? 1 : -1;
+      const signY = (e.clientY < btnCenterY) ? 1 : -1;
+
+      // توليد إزاحة أقوى كلما اقترب المستخدم
+      const factor = Math.max(1, (SAFE_DISTANCE - Math.max(dx,dy)) / SAFE_DISTANCE * 1.6);
+
+      const offsetX = (Math.random()*MAX_OFFSET_X + 60) * signX * factor;
+      const offsetY = (Math.random()*MAX_OFFSET_Y - (MAX_OFFSET_Y/2)) * signY * factor;
+
+      // حدود داخل الـ wrap (حتى لا يخرج خارج النافذة)
+      const wrapRect = wrap.getBoundingClientRect();
+      let newLeft = (wrapRect.width/2 - rect.width/2) + offsetX;
+      let newTop  = (wrapRect.height/2 - rect.height/2) + offsetY;
+
+      // تقييد بسيط
+      newLeft = Math.max(-wrapRect.width*0.4, Math.min(newLeft, wrapRect.width*0.4));
+      newTop  = Math.max(-wrapRect.height*0.5, Math.min(newTop, wrapRect.height*0.5));
+
+      // تطبيق الحركة (سريعة)
+      btn.style.transition = 'transform 0.14s cubic-bezier(.2,.9,.2,1)';
+      btn.style.transform = `translate(${newLeft}px, ${newTop}px)`;
+
+      // أحيانًا نختفيه مؤقتًا إذا اقترب المستخدم جداً جداً
+      if (Math.max(dx,dy) < 30) {
+        vanishAndReturn();
+      }
+    }
+  }
+
+  // نمنع أي محاولة إرسال حقيقية من الفورم
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    flashMessage('ماذا تحاول؟ 😂 هذا زر مزاح');
+  });
+
+  // وظيفة تختفي وتظهر بعد ثانية
+  let vanTimer = null;
+  function vanishAndReturn(){
+    if (vanTimer) return;
+    btn.style.transition = 'transform 0.18s ease, opacity 0.25s linear';
+    btn.style.opacity = '0';
+    // اختفاء مؤقت
+    vanTimer = setTimeout(()=>{
+      // نعيده إلى المركز أو إلى مكان جديد بعيد
+      btn.style.transform = `translate(0px,0px)`;
+      btn.style.opacity = '1';
+      vanTimer = setTimeout(()=> vanTimer = null, 350);
+    }, 700);
+  }
+
+  // لو ضغط المستخدم على الزر عبر أدوات تحكم (مثل DevTools) - نمنع بالكامل
+  Object.defineProperty(btn, 'onclick', { get(){ return null }, set(){ return null } });
+
+  // بداية: ضع الزر مركزياً
+  btn.style.transform = 'translate(0px,0px)';
+
+  // للحصول على تجربة إضافية: لو أردت إظهار أزرار متعددة تجري، أضف هنا
+})();
+</script>
+
+</body>
+</html>
